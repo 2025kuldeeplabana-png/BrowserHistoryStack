@@ -1,0 +1,97 @@
+public class BrowserHistoryStack {
+    private String[] stack;
+    private int top;
+    private int capacity;
+
+    // Constructor to initialize the stack
+    public BrowserHistoryStack(int capacity) {
+        this.capacity = capacity;
+        this.stack = new String[capacity];
+        this.top = -1; // Stack is initially empty
+    }
+
+    /**
+     * Push: Visit a new page
+     */
+    public void push(String url) {
+        if (top >= capacity - 1) {
+            System.out.println("Stack Overflow: History limit reached. Cannot store '" + url + "'.");
+            return;
+        }
+        top++;
+        stack[top] = url;
+        System.out.println("Visited -> " + url);
+    }
+
+    /**
+     * Pop: Click the Back button
+     */
+    public String pop() {
+        if (isEmpty()) {
+            System.out.println("Stack Underflow: No history to go back to.");
+            return null;
+        }
+        String poppedUrl = stack[top];
+        stack[top] = null; // Clear reference for garbage collection
+        top--;
+        System.out.println("Back button clicked <- Navigated away from: " + poppedUrl);
+        return poppedUrl;
+    }
+
+    /**
+     * Peek: View current active page
+     */
+    public String peek() {
+        if (isEmpty()) {
+            System.out.println("Browser is currently on a blank page.");
+            return null;
+        }
+        return stack[top];
+    }
+
+    /**
+     * Display: Print stack contents from top (current) to bottom (oldest)
+     */
+    public void display() {
+        if (isEmpty()) {
+            System.out.println("Browser history is empty.");
+            return;
+        }
+        System.out.println("\n--- Current Browser History ---");
+        for (int i = top; i >= 0; i--) {
+            String marker = (i == top) ? " (Current Page)" : "";
+            System.out.println(" [" + i + "] " + stack[i] + marker);
+        }
+        System.out.println("-------------------------------\n");
+    }
+
+    /**
+     * Helper to check if stack is empty
+     */
+    public boolean isEmpty() {
+        return top == -1;
+    }
+
+    // Main method to demonstrate operations
+    public static void main(String[] args) {
+        BrowserHistoryStack browser = new BrowserHistoryStack(5);
+
+        // 1. Visit pages (Push)
+        browser.push("https://google.com");
+        browser.push("https://github.com");
+        browser.push("https://stackoverflow.com");
+
+        // 2. View current page (Peek)
+        System.out.println("\nCurrent Active Page: " + browser.peek());
+
+        // 3. Display history
+        browser.display();
+
+        // 4. Go back (Pop)
+        browser.pop();
+        System.out.println("Now viewing: " + browser.peek());
+
+        // 5. Display updated history
+        browser.display();
+    }
+}
